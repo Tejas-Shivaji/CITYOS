@@ -57,7 +57,7 @@ export const ObjectInspectorPanel: React.FC = () => {
             </div>
           )}
           <div className="flex flex-col gap-2 pt-1">
-            <button
+            <button hidden={import.meta.env.MODE === "replay"}
               onClick={() => toggleRoadStatus(road.id, isClosed ? "open" : "closed")}
               data-testid="inspector-toggle-road"
               className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-white transition ${
@@ -67,7 +67,7 @@ export const ObjectInspectorPanel: React.FC = () => {
               {isClosed ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Ban className="h-3.5 w-3.5" />}
               {isClosed ? "Reopen Selected Road" : "Close Selected Road"}
             </button>
-            <button
+            <button hidden={import.meta.env.MODE === "replay"}
               onClick={async () => {
                 await runClosureComparison(road.id, 24);
                 navigate(`/app/traffic?road=${road.id}`);
@@ -78,7 +78,7 @@ export const ObjectInspectorPanel: React.FC = () => {
               <GitCompare className="h-3.5 w-3.5" />
               Simulate Closure Before/After
             </button>
-            <button
+            <button hidden={import.meta.env.MODE === "replay"}
               onClick={() =>
                 createIncident({
                   category: "traffic_accident",
@@ -131,7 +131,7 @@ export const ObjectInspectorPanel: React.FC = () => {
               </div>
             </div>
           </div>
-          <button
+          <button hidden={import.meta.env.MODE === "replay"}
             onClick={() =>
               createIncident({
                 category: "power_outage",
@@ -207,7 +207,7 @@ export const ObjectInspectorPanel: React.FC = () => {
             <StatusPill status={inc.status} />
           </div>
           <p className="text-slate-300">{inc.description}</p>
-          <button
+          <button hidden={import.meta.env.MODE === "replay"}
             onClick={() => resolveIncident(inc.id)}
             className="w-full rounded-lg bg-emerald-600 px-3 py-2 font-semibold text-white hover:bg-emerald-500"
           >

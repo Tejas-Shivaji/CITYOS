@@ -1,5 +1,7 @@
 # CITYOS — Smart City Digital Twin & Infrastructure Simulation Platform
 
+[Explore the interactive simulation replay](https://tejas-shivaji.github.io/CITYOS/) · Inspect the city, switch layers and scrub through 12 simulated snapshots. Run the full stack locally for live controls and AI analysis.
+
 > **"Understand. Simulate. Transform the City."**
 
 CITYOS is an interactive smart city digital twin and infrastructure simulation platform built around **Aurelia Metro**, a deterministic procedural urban twin. Operators can inspect live simulated infrastructure in 3D, adjust demand multipliers, close roads, inject power or water disruptions, persist counterfactual scenarios, and interrogate results with an AI City Analyst.
@@ -110,3 +112,4 @@ docker compose up --build
 - **Deterministic Synthetic Scope**: Vehicle agents (~150–420) and simplified utility graphs are calibrated for interactive digital twin exploration rather than city-scale microscopic car-following or certified utility engineering.
 - **No External Real-World Feeds**: By design, no live traffic APIs or external utility SCADA feeds are connected.
 - **WebGL Dependency for 3D**: Full 3D rendering requires WebGL; environments without WebGL automatically render CITYOS's interactive 2.5D SVG tactical map with identical selection and layer controls.
+
