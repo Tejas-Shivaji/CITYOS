@@ -1,3 +1,4 @@
+import {RoadOptions} from "../../roads";
 import React, { useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Box, Map } from "lucide-react";
@@ -18,7 +19,7 @@ function detectWebGL(): boolean {
   }
 }
 
-export const CityCanvas3D: React.FC<{ heightClass?: string }> = ({ heightClass = "h-[520px]" }) => {
+export const CityCanvas3D: React.FC<{ heightClass?: string; onRoad?:(name:string)=>void }> = ({ onRoad, heightClass = "h-[520px]" }) => {
   const { city, simState, setSelectedObject } = useCityStore();
   const webglAvailable = useMemo(() => detectWebGL(), []);
   const [orbit,setOrbit] = useState(false);
@@ -41,6 +42,13 @@ export const CityCanvas3D: React.FC<{ heightClass?: string }> = ({ heightClass =
           data-testid="quick-select-road"
           defaultValue=""
           onChange={(e) => {
+            if(e.target.value.startsWith("blr:")){
+              const name=e.target.value.slice(4);
+              e.target.value="";
+              if(onRoad) onRoad(name);
+              else window.location.assign("/bengaluru?road="+encodeURIComponent(name));
+              return;
+            }
             if (e.target.value) setSelectedObject({ type: "road", id: e.target.value });
           }}
           className="rounded-lg border border-slate-700 bg-[#0B1220]/90 px-2 py-1 text-[11px] text-slate-200 backdrop-blur"
@@ -48,12 +56,14 @@ export const CityCanvas3D: React.FC<{ heightClass?: string }> = ({ heightClass =
           <option value="" disabled>
             Inspect Road...
           </option>
+          <RoadOptions/>
+          <optgroup label="Aurelia Metro · simulated roads">
           {city.roads.map((r) => (
             <option key={r.id} value={r.id}>
               {r.id} — {r.name} ({simState.roads_status[r.id]?.status || r.status})
             </option>
           ))}
-        </select>
+        </optgroup></select>
 
         {import.meta.env.MODE === "replay" && viewMode === "3d" &&
           <button className="orbit" aria-pressed={orbit} onClick={()=>setOrbit(!orbit)}>{orbit?"Stop orbit":"Orbit"}</button>}

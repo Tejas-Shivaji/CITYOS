@@ -32,3 +32,5 @@ frontend/test-results/
 *.tsbuildinfo
 
 frontend/dist-next/
+
+frontend/dist-roads/

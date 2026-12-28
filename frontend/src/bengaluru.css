@@ -62,3 +62,9 @@
 }
 @media(prefers-reduced-motion:reduce){.blr *{animation:none!important;transition:none!important}}
 
+.blr .modes{display:flex;gap:5px;margin-bottom:10px}
+.blr .modes button{flex:1;justify-content:center;border-radius:7px;padding:8px;background:#091723}
+.blr .modes button[aria-pressed=true]{background:#1e465c;color:#a4e2ff}
+.blr nav svg{flex-shrink:0}
+.blr .roadTrace{filter:drop-shadow(0 0 3px #ffb34888)}
+@media(max-width:820px){.blr .modes{grid-row:2;grid-column:1/-1;margin:0}.blr .modes button{padding:5px}.atlas aside{gap:6px}}

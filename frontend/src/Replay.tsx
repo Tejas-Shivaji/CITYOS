@@ -9,11 +9,11 @@ import "./replay.css";
 import type { SimulationStatePayload } from "./types/cityos";
 
 export function Replay() {
-  const [showMap,setMap]=useState(true);
-  return showMap ? <Bengaluru onExit={()=>setMap(false)}/> : <Simulation back={()=>setMap(true)}/>;
+  const [road,setRoad]=useState<string|null>("Mahatma Gandhi Road");
+  return road!==null ? <Bengaluru initialRoad={road} onExit={()=>setRoad(null)}/> : <Simulation back={setRoad}/>;
 }
 
-function Simulation({back}:{back:()=>void}) {
+function Simulation({back}:{back:(name:string)=>void}) {
   const [frames, setFrames] = useState<SimulationStatePayload[]>([]);
   const [index, select] = useState(0);
   const [playing, play] = useState(!matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -48,9 +48,9 @@ function Simulation({back}:{back:()=>void}) {
   ] as const;
   function jump(i:number){play(false);select((i+frames.length)%frames.length)}
   return <main className="metro">
-    <header><strong><Aperture/> CITY<span>OS</span></strong><button onClick={back} className="rounded-lg border border-sky-800 px-3 py-2 text-sky-200">Bengaluru map</button><a href="https://github.com/Tejas-Shivaji/CITYOS">Source <ArrowUpRight size={16}/></a></header>
+    <header><strong><Aperture/> CITY<span>OS</span></strong><button onClick={()=>back("Mahatma Gandhi Road")} className="rounded-lg border border-sky-800 px-3 py-2 text-sky-200">Bengaluru map</button><a href="https://github.com/Tejas-Shivaji/CITYOS">Source <ArrowUpRight size={16}/></a></header>
     <div className="arena">
-      <CityCanvas3D heightClass="viewport"/>
+      <CityCanvas3D onRoad={back} heightClass="viewport"/>
       <div className="location"><small><i/>Simulation replay</small><h1>Aurelia Metro</h1></div>
       <button className="layersBtn" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Layers3/>} View controls</button>
       {open&&<div className="switches"><LayerToggleBar/></div>}

@@ -114,3 +114,8 @@ docker compose up --build
 - **WebGL Dependency for 3D**: Full 3D rendering requires WebGL; environments without WebGL automatically render CITYOS's interactive 2.5D SVG tactical map with identical selection and layer controls.
 
 
+
+### Bengaluru roads
+Search the Roads tab or choose a Bengaluru entry in the 3D Inspect Road menu to view mapped segments. The Aurelia Metro group remains a fictional simulation. Coverage includes named roads in central Bengaluru and selected major corridors beyond it. Names can group disconnected segments. This extract does not provide live traffic or navigation.
+
+Road data in [bengaluru-roads.json](frontend/src/bengaluru-roads.json) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), extracted via Overpass on 2026-12-28, distributed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Coordinates are grouped by road name in latitude, longitude order.
