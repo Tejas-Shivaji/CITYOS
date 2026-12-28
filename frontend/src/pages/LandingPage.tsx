@@ -130,6 +130,7 @@ export const LandingPage: React.FC = () => {
               Bengaluru or external municipal sensors.
             </div>
             <div className="flex flex-wrap gap-3 pt-1">
+              <Link to="/bengaluru" className="rounded-xl border border-cyan-500 px-5 py-3 text-sm font-bold text-cyan-200">Explore Bengaluru</Link>
               <Link
                 to="/app/command"
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
@@ -253,3 +254,4 @@ export const LandingPage: React.FC = () => {
     </div>
   );
 };
+

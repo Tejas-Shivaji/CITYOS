@@ -1,3 +1,4 @@
+import {Bengaluru} from "./Bengaluru";
 import { useEffect, useState } from "react";
 import { useCityStore } from "./store/useCityStore";
 import {CityCanvas3D} from "./components/city3d/CityCanvas3D";
@@ -8,6 +9,11 @@ import "./replay.css";
 import type { SimulationStatePayload } from "./types/cityos";
 
 export function Replay() {
+  const [showMap,setMap]=useState(true);
+  return showMap ? <Bengaluru onExit={()=>setMap(false)}/> : <Simulation back={()=>setMap(true)}/>;
+}
+
+function Simulation({back}:{back:()=>void}) {
   const [frames, setFrames] = useState<SimulationStatePayload[]>([]);
   const [index, select] = useState(0);
   const [playing, play] = useState(!matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -42,7 +48,7 @@ export function Replay() {
   ] as const;
   function jump(i:number){play(false);select((i+frames.length)%frames.length)}
   return <main className="metro">
-    <header><strong><Aperture/> CITY<span>OS</span></strong><small>Urban digital twin</small><a href="https://github.com/Tejas-Shivaji/CITYOS">Source <ArrowUpRight size={16}/></a></header>
+    <header><strong><Aperture/> CITY<span>OS</span></strong><button onClick={back} className="rounded-lg border border-sky-800 px-3 py-2 text-sky-200">Bengaluru map</button><a href="https://github.com/Tejas-Shivaji/CITYOS">Source <ArrowUpRight size={16}/></a></header>
     <div className="arena">
       <CityCanvas3D heightClass="viewport"/>
       <div className="location"><small><i/>Simulation replay</small><h1>Aurelia Metro</h1></div>
@@ -75,6 +81,7 @@ export function Replay() {
     </details>
   </main>
 }
+
 
 
 

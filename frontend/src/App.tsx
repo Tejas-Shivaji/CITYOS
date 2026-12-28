@@ -1,3 +1,4 @@
+import {Bengaluru} from "./Bengaluru";
 import React from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell";
@@ -16,6 +17,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 
 export const AppRoutes: React.FC = () => (
   <Routes>
+    <Route path="/bengaluru" element={<Bengaluru onExit={()=>window.location.assign("/app/map")}/>}/>
     <Route path="/" element={<LandingPage />} />
     <Route path="/app" element={<AppShell />}>
       <Route index element={<Navigate to="/app/command" replace />} />
@@ -44,3 +46,4 @@ export function App() {
 }
 
 export default App;
+
