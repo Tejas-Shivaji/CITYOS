@@ -21,6 +21,7 @@ function detectWebGL(): boolean {
 export const CityCanvas3D: React.FC<{ heightClass?: string }> = ({ heightClass = "h-[520px]" }) => {
   const { city, simState, setSelectedObject } = useCityStore();
   const webglAvailable = useMemo(() => detectWebGL(), []);
+  const [orbit,setOrbit] = useState(false);
   const [viewMode, setViewMode] = useState<"3d" | "tactical">(webglAvailable ? "3d" : "tactical");
 
   if (!city || !simState) {
@@ -54,6 +55,8 @@ export const CityCanvas3D: React.FC<{ heightClass?: string }> = ({ heightClass =
           ))}
         </select>
 
+        {import.meta.env.MODE === "replay" && viewMode === "3d" &&
+          <button className="orbit" aria-pressed={orbit} onClick={()=>setOrbit(!orbit)}>{orbit?"Stop orbit":"Orbit"}</button>}
         {webglAvailable && (
           <button
             type="button"
@@ -72,7 +75,7 @@ export const CityCanvas3D: React.FC<{ heightClass?: string }> = ({ heightClass =
           className={`w-full overflow-hidden rounded-xl border border-slate-800 bg-[#060A12] ${heightClass}`}
         >
           <Canvas shadows camera={{ position: [215, 175, 225], fov: 46, near: 1, far: 1200 }}>
-            <CityScene3D />
+            <CityScene3D orbit={orbit} />
           </Canvas>
         </div>
       ) : (
@@ -81,3 +84,4 @@ export const CityCanvas3D: React.FC<{ heightClass?: string }> = ({ heightClass =
     </div>
   );
 };
+

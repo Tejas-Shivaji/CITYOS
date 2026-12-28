@@ -6,6 +6,24 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { useCityStore } from "../../store/useCityStore";
 import type { CameraPresetKey } from "../../types/cityos";
 
+// Use world coordinates so windows keep a consistent scale across towers.
+function facade(shader: THREE.WebGLProgramParametersWithUniforms) {
+  shader.vertexShader = "varying vec3 facadePos;\n" + shader.vertexShader.replace(
+    "#include <begin_vertex>", "#include <begin_vertex>\nfacadePos = (modelMatrix * vec4(position,1.)).xyz;"
+  );
+  shader.fragmentShader = "varying vec3 facadePos;\n" + shader.fragmentShader.replace(
+    "#include <emissivemap_fragment>", `
+    #include <emissivemap_fragment>
+    vec2 grid = vec2((facadePos.x + facadePos.z)/2.1, facadePos.y/2.8);
+    vec2 pane = abs(fract(grid) - .5);
+    float light = fract(sin(dot(floor(grid),vec2(13.11,71.27))) * 1341.18);
+    float mask = (1.-smoothstep(.21,.33,pane.x))*(1.-smoothstep(.16,.26,pane.y));
+    float wall = 1.-step(.1,abs(normalize(cross(dFdx(facadePos),dFdy(facadePos))).y));
+    totalEmissiveRadiance += wall*mask*mix(vec3(.05,.32,.6),vec3(.98,.74,.32),step(.92,light))*(.09+step(.59,light)*.86);
+    `
+  );
+}
+
 const PRESET_VIEWS: Record<CameraPresetKey, { pos: [number, number, number]; target: [number, number, number] }> = {
   overview: { pos: [215, 175, 225], target: [10, 0, 0] },
   cbd: { pos: [70, 75, 95], target: [0, 8, 0] },
@@ -15,7 +33,7 @@ const PRESET_VIEWS: Record<CameraPresetKey, { pos: [number, number, number]; tar
   topdown: { pos: [0, 340, 12], target: [0, 0, 0] },
 };
 
-const CameraRig: React.FC<{ preset: CameraPresetKey }> = ({ preset }) => {
+const CameraRig: React.FC<{ preset: CameraPresetKey; orbit:boolean }> = ({ preset, orbit }) => {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const { camera } = useThree();
   const desiredPos = useRef(new THREE.Vector3(...PRESET_VIEWS.overview.pos));
@@ -31,7 +49,7 @@ const CameraRig: React.FC<{ preset: CameraPresetKey }> = ({ preset }) => {
 
   useFrame((_, delta) => {
     if (!animating.current || !controlsRef.current) return;
-    const t = Math.min(1, delta * 4.5);
+    const t = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : Math.min(1, delta * 4.5);
     camera.position.lerp(desiredPos.current, t);
     controlsRef.current.target.lerp(desiredTarget.current, t);
     controlsRef.current.update();
@@ -44,6 +62,8 @@ const CameraRig: React.FC<{ preset: CameraPresetKey }> = ({ preset }) => {
     <OrbitControls
       ref={controlsRef}
       makeDefault
+      autoRotate={orbit}
+      autoRotateSpeed={0.42}
       enableDamping
       dampingFactor={0.08}
       maxPolarAngle={Math.PI / 2.08}
@@ -56,7 +76,7 @@ const CameraRig: React.FC<{ preset: CameraPresetKey }> = ({ preset }) => {
   );
 };
 
-export const CityScene3D: React.FC = () => {
+export const CityScene3D: React.FC<{orbit?: boolean}> = ({orbit=false}) => {
   const { city, simState, layers, cameraPreset, selectedObject, setSelectedObject } = useCityStore();
   const [hovered, setHovered] = useState<{ label: string; pos: [number, number, number] } | null>(null);
 
@@ -94,7 +114,7 @@ export const CityScene3D: React.FC = () => {
       <directionalLight position={[140, 220, 120]} intensity={1.35} color="#dbeafe" castShadow />
       <directionalLight position={[-160, 110, -130]} intensity={0.45} color="#38bdf8" />
 
-      <CameraRig preset={cameraPreset} />
+      <CameraRig preset={cameraPreset} orbit={orbit} />
 
       {/* Ground Base & Tactical Grid */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[10, -0.35, 0]} receiveShadow>
@@ -271,6 +291,7 @@ export const CityScene3D: React.FC = () => {
                 >
                   <boxGeometry args={[b.width, b.height, b.depth]} />
                   <meshStandardMaterial
+                    {...(!blackout ? {onBeforeCompile: facade} : {})}
                     color={isSel ? "#38bdf8" : buildingColors[b.building_type] || "#24344d"}
                     roughness={0.45}
                     metalness={0.35}
@@ -284,7 +305,7 @@ export const CityScene3D: React.FC = () => {
                   <meshStandardMaterial
                     color={blackout ? "#f97316" : b.is_landmark ? "#22d3ee" : "#3b82f6"}
                     emissive={blackout ? "#ea580c" : b.is_landmark ? "#06b6d4" : "#1d4ed8"}
-                    emissiveIntensity={blackout ? 0.7 : 0.4}
+                    emissiveIntensity={blackout ? 0.7 : 0.18}
                   />
                 </mesh>
               </group>
@@ -442,3 +463,5 @@ export const CityScene3D: React.FC = () => {
     </>
   );
 };
+
+

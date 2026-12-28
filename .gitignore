@@ -30,3 +30,5 @@ frontend/test-results/
 *.log
 
 *.tsbuildinfo
+
+frontend/dist-next/
