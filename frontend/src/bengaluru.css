@@ -68,3 +68,27 @@
 .blr nav svg{flex-shrink:0}
 .blr .roadTrace{filter:drop-shadow(0 0 3px #ffb34888)}
 @media(max-width:820px){.blr .modes{grid-row:2;grid-column:1/-1;margin:0}.blr .modes button{padding:5px}.atlas aside{gap:6px}}
+.blr .linePicker{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px}
+.linePicker button{font-weight:600;font-size:13px;padding:7px 3px;border-bottom:2px solid transparent}
+.linePicker button[aria-pressed=true]{border-color:currentColor}
+.blr .resultCount{margin:6px 0 10px;font-size:11px}
+.blr .modes button{font-size:14px;padding:10px 4px}
+.blr .coordinates{max-width:43%;text-align:right}
+.blr header [lang=kn]{font-size:15px;color:#83d7ff}
+.blr nav [lang=kn]{font-size:13px}
+.blr .leaflet-tooltip{max-width:min(250px,75vw);white-space:normal}
+.blr footer h2{line-height:1.2}
+.blr footer a{display:flex}
+.blr nav button{transition:background .25s,color .25s}
+.blr .roadTrace{animation:illuminate .55s ease-out}
+@keyframes illuminate{from{stroke-opacity:.25;stroke-width:9px}}
+@media(max-width:820px){
+  .blr .linePicker{grid-column:1/-1;padding:0}
+  .blr .resultCount{display:none}
+  .blr .coordinates{max-width:100%;text-align:left}
+  .blr .modes button{padding:7px 3px}
+  .blr .mapbar small{letter-spacing:0}
+  .blr .atlas{min-height:660px}
+  .blr nav button{flex-shrink:0}
+}
+@media(prefers-reduced-motion:reduce){.blr .roadTrace{animation:none}}

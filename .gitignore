@@ -34,3 +34,6 @@ frontend/test-results/
 frontend/dist-next/
 
 frontend/dist-roads/
+
+.legacy-simulation/
+frontend/build/

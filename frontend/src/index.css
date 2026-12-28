@@ -1,39 +1,9 @@
-@import "tailwindcss";
-
-@layer base {
-  :root {
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
-    color-scheme: dark;
-  }
-
-  body {
-    background-color: #070b12;
-    color: #e2e8f0;
-    margin: 0;
-  }
-
-  h1, h2, h3, .font-display {
-    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
-  }
-
-  .font-mono-num {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-variant-numeric: tabular-nums;
-  }
-}
-
-/* Custom sleek scrollbars for dark command center */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0b111e;
-}
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:#07111b}
+button,input{font:inherit;background:none;border:0;color:inherit;padding:0}
+button{text-align:inherit}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible,label:focus-within{outline:2px solid #82dcff;outline-offset:-2px}
+input:focus{outline:none}
+*{scrollbar-color:#365466 #091723;scrollbar-width:thin}

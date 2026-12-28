@@ -1,0 +1,8 @@
+**
+!frontend/
+!frontend/src/
+!frontend/src/**
+!frontend/*.json
+!frontend/index.html
+!frontend/vite.config.ts
+!frontend/Dockerfile
